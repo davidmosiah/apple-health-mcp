@@ -6,7 +6,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "apple-health-mcp-unofficial@0.8.0"
+        "apple-health-mcp-unofficial@0.8.1"
       ],
       "cwd": "${PLUGIN_DATA}"
     }

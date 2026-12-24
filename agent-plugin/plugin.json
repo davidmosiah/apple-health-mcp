@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apple-health-mcp",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Read the user's Apple Health export (workouts, steps, heart rate, HRV, sleep, cycle tracking) through the local apple-health MCP server.",
   "author": {
     "name": "David Mosiah",
