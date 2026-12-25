@@ -36,7 +36,7 @@
 Default is **stdio**. Optional Streamable HTTP — no session id, JSON responses, loopback only:
 
 ```bash
-npx -y apple-health-mcp-unofficial@0.8.0 --http
+npx -y apple-health-mcp-unofficial@0.8.1 --http
 # GET  http://127.0.0.1:3000/health
 # POST http://127.0.0.1:3000/mcp   (sessionless)
 ```
@@ -77,14 +77,14 @@ Wait a few minutes. AirDrop or transfer the zip to this machine.
 **2. Configure and verify:**
 
 ```bash
-npx -y apple-health-mcp-unofficial@0.8.0 setup --export-path /path/to/export.zip
-npx -y apple-health-mcp-unofficial@0.8.0 doctor
+npx -y apple-health-mcp-unofficial@0.8.1 setup --export-path /path/to/export.zip
+npx -y apple-health-mcp-unofficial@0.8.1 doctor
 ```
 
 Or let the CLI find the newest local export in `Downloads`, `Desktop` or `Documents`, copy it into managed local storage, and save that path:
 
 ```bash
-npx -y apple-health-mcp-unofficial@0.8.0 setup --auto-import
+npx -y apple-health-mcp-unofficial@0.8.1 setup --auto-import
 ```
 
 Supported export paths:
@@ -97,7 +97,7 @@ Supported export paths:
 Apple Health is a manual export, so the usual pain is that your data goes stale the moment you stop re-running setup. Point the connector at a folder you drop new exports into:
 
 ```bash
-npx -y apple-health-mcp-unofficial@0.8.0 setup --watch-path /path/to/health-exports
+npx -y apple-health-mcp-unofficial@0.8.1 setup --watch-path /path/to/health-exports
 ```
 
 Now every time you export from your iPhone and drop the new `export.zip` (or `export.xml`, or unzipped `apple_health_export/`) into that folder, the connector auto-promotes the newest one to be the active export — on server startup and live while it runs — and refreshes the cached summaries. You can also trigger a re-scan on demand with the `apple_health_reimport` tool. This is the cross-platform recurring-refresh path; a fully live HealthKit bridge still needs a native macOS/iOS component.
@@ -111,13 +111,13 @@ Then add this to your MCP client config:
   "mcpServers": {
     "apple_health": {
       "command": "npx",
-      "args": ["-y", "apple-health-mcp-unofficial@0.8.0"]
+      "args": ["-y", "apple-health-mcp-unofficial@0.8.1"]
     }
   }
 }
 ```
 
-For Claude Desktop, run `setup --client claude --export-path /path/to/export.zip` and the snippet is written for you.
+For Claude Desktop, run `setup --client claude --export-path /path/to/export.zip`. It adds this server to your config, keeps your other servers and settings, and saves the previous file next to it.
 
 ## Try it with your agent
 
@@ -305,8 +305,8 @@ APPLE_HEALTH_WATCH_PATH=/path/to/health-exports # optional: auto-reimport the ne
 ## Hermes / remote setup
 
 ```bash
-npx -y apple-health-mcp-unofficial@0.8.0 setup --client hermes --export-path /path/to/export.zip
-npx -y apple-health-mcp-unofficial@0.8.0 doctor --client hermes
+npx -y apple-health-mcp-unofficial@0.8.1 setup --client hermes --export-path /path/to/export.zip
+npx -y apple-health-mcp-unofficial@0.8.1 doctor --client hermes
 hermes mcp test apple_health
 ```
 
@@ -394,14 +394,14 @@ This software is provided as-is. It is not a medical device, does not provide me
 Same package, two doors. MCP registers tools on stdio/HTTP. The [skill](skill/SKILL.md) can drive the **same** tools through the CLI when the client has no MCP:
 
 ```bash
-npx -y apple-health-mcp-unofficial@0.8.0 call apple_health_connection_status --json '{}'
+npx -y apple-health-mcp-unofficial@0.8.1 call apple_health_connection_status --json '{}'
 ```
 
 Copy `skill/SKILL.md` into your agent skills dir.
 
-## 0.8.0 — candidate (2026-11-02)
+## 0.8.0 (2026-11-02)
 
-This is a release candidate, not evidence of an npm publication. Existing installations are not updated automatically.
+Read this before upgrading from 0.7.x. Existing installations are not updated automatically.
 
 ### Migration and security boundaries
 

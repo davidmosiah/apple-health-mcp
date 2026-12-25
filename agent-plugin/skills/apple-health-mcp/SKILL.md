@@ -6,7 +6,7 @@ description: >-
 
 # Apple Health
 
-MCP server `apple-health` from the `apple-health-mcp-unofficial@0.8.0` npm package, run locally through `npx`. It reads workouts, steps, heart rate, HRV, sleep, cycle tracking and other records from the iPhone Health export. Data source: no network service: it parses the user's own Apple Health export on disk.
+MCP server `apple-health` from the `apple-health-mcp-unofficial@0.8.1` npm package, run locally through `npx`. It reads workouts, steps, heart rate, HRV, sleep, cycle tracking and other records from the iPhone Health export. Data source: no network service: it parses the user's own Apple Health export on disk.
 
 ## Workflow
 
@@ -17,8 +17,8 @@ MCP server `apple-health` from the `apple-health-mcp-unofficial@0.8.0` npm packa
 ## Setup (the user runs this in a terminal, not in chat)
 
 ```bash
-npx -y apple-health-mcp-unofficial@0.8.0 setup --auto-import --timezone <IANA zone>
-npx -y apple-health-mcp-unofficial@0.8.0 doctor
+npx -y apple-health-mcp-unofficial@0.8.1 setup --auto-import --timezone <IANA zone>
+npx -y apple-health-mcp-unofficial@0.8.1 doctor
 ```
 
 Export first on the iPhone (Health → profile → Export All Health Data) and copy export.zip to this machine. `setup --import <path>` takes an explicit file instead of `--auto-import`, and `--watch-path <dir>` re-imports newer exports dropped in a folder.
