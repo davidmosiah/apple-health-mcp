@@ -7,7 +7,7 @@
 
 <h3 align="center">
   Give your AI agent your Apple Health activity, sleep, HRV and workouts &mdash; from your local export.zip.<br>
-  Local-first MCP server &mdash; <strong>tokens never leave your machine</strong>.
+  Local-first MCP server. <strong>Read a local export and share results only with trusted clients.</strong>
 </h3>
 
 <p align="center">
@@ -20,14 +20,28 @@
 <p align="center">
   <a href="https://github.com/davidmosiah/apple-health-mcp/stargazers"><img src="https://img.shields.io/github/stars/davidmosiah/apple-health-mcp?style=for-the-badge&labelColor=0F172A&color=FBBF24&logo=github" alt="GitHub stars" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/BUILT_FOR-MCP-7C3AED?style=for-the-badge&labelColor=0F172A" alt="Built for MCP" /></a>
-  <a href="https://github.com/davidmosiah/delx-wellness-hermes"><img src="https://img.shields.io/badge/HERMES-one--command_setup-10B981?style=for-the-badge&labelColor=0F172A" alt="Hermes one-command setup" /></a>
+  <a href="https://github.com/davidmosiah/delx-wellness-hermes"><img src="https://img.shields.io/badge/HERMES-profile_setup-10B981?style=for-the-badge&labelColor=0F172A" alt="Hermes profile setup" /></a>
   <a href="https://github.com/davidmosiah/delx-wellness"><img src="https://img.shields.io/badge/Apple%20Health-FA243C?style=for-the-badge&labelColor=0F172A&logoColor=white&logo=apple&logoColor=white" alt="Apple Health" /></a>
 </p>
 
-> ⚡ **One-command install** with [Delx Wellness for Hermes](https://github.com/davidmosiah/delx-wellness-hermes):
-> `npx -y delx-wellness-hermes setup` &mdash; preconfigures this connector and the other 8 in a dedicated Hermes profile.
+> **[Set up Apple Health](https://wellness.delx.ai/connectors/apple-health)** and connect your MCP client. Ask your agent to call `apple_health_connection_status` to check that it can find your local export.
 >
-> Or wire it standalone into Claude Desktop / Cursor / ChatGPT Desktop &mdash; see the install section below.
+> **Try one connector.** Choose Hermes or OpenClaw below. Either command shows the configuration without saving a profile.
+> The commands use verified GitHub releases. The installers on npm may select older connector versions.
+>
+> [Hermes 0.4.0 and checksum](https://github.com/davidmosiah/delx-wellness-hermes/releases/tag/v0.4.0)
+>
+> ```sh
+> npx --yes --ignore-scripts https://github.com/davidmosiah/delx-wellness-hermes/releases/download/v0.4.0/delx-wellness-hermes-0.4.0.tgz install --connectors apple_health --dry-run
+> ```
+>
+> [OpenClaw 0.3.0 and checksum](https://github.com/davidmosiah/delx-wellness-openclaw/releases/tag/v0.3.0)
+>
+> ```sh
+> npx --yes --ignore-scripts https://github.com/davidmosiah/delx-wellness-openclaw/releases/download/v0.3.0/delx-wellness-openclaw-0.3.0.tgz install --connectors apple_health --dry-run
+> ```
+>
+> Compare the preview with the [published connector versions](https://github.com/davidmosiah/delx-wellness/blob/main/docs/release-index.md). Back up an existing profile and include every connector you want to keep before applying changes.
 
 ---
 
@@ -369,7 +383,7 @@ The full [Delx Wellness](https://wellness.delx.ai) connector library:
 | Polar | [`polar-mcp-unofficial`](https://www.npmjs.com/package/polar-mcp-unofficial) | [polarmcp](https://github.com/davidmosiah/polarmcp) |
 | Nourish (nutrition) | [`wellness-nourish`](https://www.npmjs.com/package/wellness-nourish) | [wellness-nourish](https://github.com/davidmosiah/wellness-nourish) |
 
-**One-command setup for Hermes** — preconfigures every connector above plus wellness skills + onboarding: [`delx-wellness-hermes`](https://github.com/davidmosiah/delx-wellness-hermes).
+**Hermes profiles** let you choose connectors and add wellness skills. See [`delx-wellness-hermes`](https://github.com/davidmosiah/delx-wellness-hermes).
 
 <!-- /delx-wellness see-also -->
 
